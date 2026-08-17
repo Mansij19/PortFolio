@@ -61,6 +61,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
         {/* Scrollable Content */}
         <div className="p-8 md:p-10 overflow-y-auto flex-1 space-y-8">
+          {project.imageUrl && (
+            <div className="w-full rounded-2xl overflow-hidden border border-white/10 bg-black/30 flex items-center justify-center p-4">
+              <img 
+                src={project.imageUrl} 
+                alt={project.title} 
+                className="max-h-[320px] max-w-full object-contain rounded-xl shadow-lg"
+              />
+            </div>
+          )}
           {/* Main Info */}
           <div className="flex flex-col md:flex-row md:items-start gap-6 pt-4">
             <div className="p-4 rounded-2xl bg-surface-container-high border border-white/5 w-fit flex items-center justify-center">

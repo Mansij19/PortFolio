@@ -52,41 +52,56 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
     // Generate a simple TXT/Markdown resume payload and trigger download as a real file!
     const resumeText = `
 MANSI JAIN
-Computer Science Engineer & Frontend Developer
-Email: mansijain.dev@gmail.com | Portfolio: Mansi Jain Portfolio
+Web Developer | Computer Science Student
+Phone: +91 9131180046 | Email: mansij.1930@gmail.com | Location: Indore, M.P
+LinkedIn: www.linkedin.com/in/mansi-jain1904 | GitHub: https://github.com/Mansij19
 
 ==================================================
 SUMMARY
 ==================================================
-Computer Science Engineer specializing in frontend development. Focused on bridging the gap
-between sophisticated design and robust engineering, creating high-performance, beautiful digital experiences.
+Computer Science undergraduate with a strong foundation in web development technologies such as React.js, Node.js, JavaScript, and SQL. Seeking opportunities to apply and enhance technical skills in a professional environment.
 
 ==================================================
 TECHNICAL SKILLS
 ==================================================
-* Frontend: React, Vue, Next.js, Vite, HTML5/Web Components
-* Styling: Tailwind CSS, SCSS, CSS-in-JS, Responsive Design
-* Languages: TypeScript, JavaScript (ES6+), C++, SQL
-* Architecture: Redux Toolkit, GraphQL, REST APIs, Micro-frontends, Git
+OOP, C++, HTML, Tailwind CSS, SQL, Javascript, React.js, GITHUB, Node.js, Express.js, MongoDB, Flask
 
 ==================================================
-PROFESSIONAL EXPERIENCE
+PROJECTS
 ==================================================
-1. SENIOR FRONTEND ENGINEER | TechNova Solutions (2023 - Present)
-   * Leading architecture and development of core product interfaces.
-   * Mentoring junior developers and establishing engineering standards.
-   * Boosted Core Web Vitals across the platform by 35% through image/asset optimization.
+1. HERBCARE - WEATHER BASED PLANT ADVISORY SYSTEM
+   * Developed a smart plant monitoring platform that identifies plant species from images and detects plant diseases.
+   * Implemented disease prediction and recommendation modules providing preventive measures and treatment suggestions.
+   * Tech Stack: React.js, Flask, Python, TensorFlow, MongoDB, Open Weather API, JavaScript, Tailwind CSS
 
-2. FRONTEND DEVELOPER | Creative Digital (2021 - 2023)
-   * Developed responsive web applications for international clients.
-   * Improved overall web performance and bundle footprint by 40%.
-   * Created rich micro-animations with Framer Motion.
+2. RAKSH AI - AI-POWERED WOMEN'S SAFETY PLATFORM
+   * Built an AI-powered web application that visualizes area safety using a Green, Yellow, and Red traffic-light system.
+   * Developed real-time safety zone analysis with interactive maps and location-based risk assessment.
+   * Tech Stack: React.js, Node.js, Express.js, JavaScript, Google Maps API, Geolocation API, Tailwind CSS, REST APIs
+
+3. BOOKBRIDGE - RESOURCE SHARING PLATFORM
+   * Developed a full-stack web application for sharing books, notes, and academic resources.
+   * Built secure RESTful APIs for resource management, user interactions, and database operations.
+   * Tech Stack: React.js, Node.js, Express.js, MongoDB, JavaScript (ES6+), Tailwind CSS, REST APIs, Git, GitHub
 
 ==================================================
 EDUCATION
 ==================================================
-* B.TECH COMPUTER SCIENCE & ENGINEERING | University of Engineering (2017 - 2021)
-  Graduated with Honors. Specialized in human-computer interaction and web technologies.
+* BACHELOR OF TECHNOLOGY IN COMPUTER SCIENCE & INFORMATION TECHNOLOGY (2023 - 2027)
+  Acropolis Institute of Technology and Research | CGPA: 7.49 / 10
+
+* CLASS XII (CBSE) (2022 - 2023)
+  Prestige Public School | Percentage: 78.20%
+
+* CLASS X (CBSE) (2020 - 2021)
+  ST. Raphael's H. S. School | Percentage: 88.80%
+
+==================================================
+ACHIEVEMENTS
+==================================================
+* Completed NPTEL certifications in Object Oriented Programming and Database Management Systems.
+* Participated in hackathons, coding contests, and technical events demonstrating collaborative problem-solving skills.
+* Represented at the National Level in Netball, showcasing leadership, teamwork, and discipline.
     `;
 
     const blob = new Blob([resumeText], { type: 'text/plain' });
@@ -161,18 +176,18 @@ EDUCATION
                 Mansi Jain
               </h1>
               <p className="font-mono text-sm text-primary uppercase tracking-widest">
-                Computer Science Engineer &amp; Frontend Architect
+                Web Developer | Computer Science Student
               </p>
             </div>
             <div className="space-y-1.5 text-xs font-mono text-on-surface-variant md:text-right">
               <div className="flex items-center md:justify-end gap-2">
-                <Mail className="w-3.5 h-3.5 text-secondary" /> mansijain.dev@gmail.com
+                <Mail className="w-3.5 h-3.5 text-secondary" /> mansij.1930@gmail.com
               </div>
               <div className="flex items-center md:justify-end gap-2">
-                <MapPin className="w-3.5 h-3.5 text-secondary" /> San Francisco, CA
+                <Phone className="w-3.5 h-3.5 text-secondary" /> +91 9131180046
               </div>
               <div className="flex items-center md:justify-end gap-2">
-                <Award className="w-3.5 h-3.5 text-secondary" /> Honors Engineering
+                <MapPin className="w-3.5 h-3.5 text-secondary" /> Indore, M.P
               </div>
             </div>
           </div>
@@ -183,7 +198,7 @@ EDUCATION
               <Award className="w-4 h-4" /> Professional Profile
             </h2>
             <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
-              Meticulous Computer Science Engineer specializing in client-side architectures, pixel-perfect user interface design, and robust front-end systems engineering. Proven track record of boosting system speed, improving core vitals, and bridging the gap between design systems and complex engineering workflows.
+              Computer Science undergraduate with a strong foundation in web development technologies such as React.js, Node.js, JavaScript, and SQL. Seeking opportunities to apply and enhance technical skills in a professional environment.
             </p>
           </div>
 

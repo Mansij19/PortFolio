@@ -10,6 +10,7 @@ export interface Project {
   iconName: 'dashboard' | 'shopping_cart' | 'group_work';
   demoUrl?: string;
   githubUrl?: string;
+  imageUrl?: string;
 }
 
 export interface ExperienceItem {

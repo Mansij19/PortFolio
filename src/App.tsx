@@ -51,7 +51,7 @@ export default function App() {
 
   // Custom typing animation
   const [typedText, setTypedText] = useState('');
-  const textToType = "Computer Science Engineer & Frontend Developer creating precise, high-performance digital experiences.";
+  const textToType = "Computer Science undergraduate with a strong foundation in web development technologies such as React.js, Node.js, JavaScript, and SQL.";
 
   useEffect(() => {
     let index = 0;
@@ -549,19 +549,34 @@ export default function App() {
                     </div>
 
                     {/* Graphic showcase block */}
-                    <div className={`h-full min-h-[300px] lg:col-span-5 bg-gradient-to-br from-surface-container-high/40 to-surface-container-lowest/40 relative flex items-center justify-center border-t lg:border-t-0 border-white/5 ${
+                    <div className={`h-full min-h-[300px] lg:col-span-5 relative flex items-center justify-center border-t lg:border-t-0 border-white/5 overflow-hidden ${
                       isEven ? 'order-1 lg:order-2 lg:border-l' : 'order-1 lg:border-r'
                     }`}>
-                      <div className="p-6 rounded-full bg-white/[0.02] border border-white/5 relative z-10 transition-transform duration-500 hover:scale-110">
-                        <span className={`material-symbols-outlined text-[80px] sm:text-[100px] ${
-                          isEven ? 'text-primary/30' : 'text-secondary/30'
-                        }`}>
-                          {materialIcon}
-                        </span>
-                      </div>
+                      {project.imageUrl ? (
+                        <>
+                          <img 
+                            src={project.imageUrl} 
+                            alt={project.title} 
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                          />
+                          {/* Subtle dark overlay for contrast */}
+                          <div className="absolute inset-0 bg-black/20" />
+                        </>
+                      ) : (
+                        <>
+                          <div className="absolute inset-0 bg-gradient-to-br from-surface-container-high/40 to-surface-container-lowest/40" />
+                          <div className="p-6 rounded-full bg-white/[0.02] border border-white/5 relative z-10 transition-transform duration-500 hover:scale-110">
+                            <span className={`material-symbols-outlined text-[80px] sm:text-[100px] ${
+                              isEven ? 'text-primary/30' : 'text-secondary/30'
+                            }`}>
+                              {materialIcon}
+                            </span>
+                          </div>
+                        </>
+                      )}
                       
                       {/* Background grid accent */}
-                      <div className="absolute inset-0 opacity-5 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:16px_16px]" />
+                      <div className="absolute inset-0 opacity-5 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
                     </div>
 
                   </div>
@@ -688,10 +703,8 @@ export default function App() {
               {/* Verified links with click animations / redirections */}
               <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
                 {[
-                  { name: 'LinkedIn', icon: <Linkedin className="w-4 h-4" />, href: 'https://linkedin.com' },
-                  { name: 'GitHub', icon: <Github className="w-4 h-4" />, href: 'https://github.com' },
-                  { name: 'Twitter', icon: <Twitter className="w-4 h-4" />, href: 'https://twitter.com' },
-                  { name: 'Dribbble', icon: <Dribbble className="w-4 h-4" />, href: 'https://dribbble.com' }
+                  { name: 'LinkedIn', icon: <Linkedin className="w-4 h-4" />, href: 'https://www.linkedin.com/in/mansi-jain1904' },
+                  { name: 'GitHub', icon: <Github className="w-4 h-4" />, href: 'https://github.com/Mansij19' }
                 ].map((social) => (
                   <a
                     key={social.name}
