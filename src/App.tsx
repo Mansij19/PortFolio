@@ -305,7 +305,7 @@ export default function App() {
         </section>
 
         {/* ABOUT SECTION */}
-        <section id="about" className="py-24 sm:py-32 px-6 relative">
+        <section id="about" className="py-12 sm:py-16 px-6 relative">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
               
@@ -316,18 +316,15 @@ export default function App() {
                     <Award className="w-4 h-4" /> Professional Background
                   </span>
                   <h2 className="font-display text-4xl sm:text-5xl text-white font-semibold leading-tight">
-                    Crafting Digital Excellence.
+                    Building Ideas Into Digital Experiences.
                   </h2>
                   <p className="font-sans text-base sm:text-lg text-on-surface-variant leading-relaxed">
-                    I am a Computer Science Engineer specializing in frontend development. My focus lies in bridging the gap between sophisticated design and robust software engineering, creating reactive web environments that are as performant as they are beautiful.
-                  </p>
-                  <p className="font-sans text-sm sm:text-base text-on-surface-variant/80 leading-relaxed">
-                    With a deep understanding of modern rendering engines and a meticulous eye for interaction detail, I construct modular, scalable architectures. Every layout decision is written with performance budgets in mind, ensuring snappy interactions and high-fidelity layouts.
+                    From developing interactive interfaces to working on real-world projects, I’m constantly learning, experimenting, and improving my skills. I’m particularly interested in frontend development and exploring how technology can solve meaningful problems.
                   </p>
                   
                   {/* Category Chips */}
                   <div className="flex flex-wrap gap-3 pt-4">
-                    {['Engineering', 'Design', 'Innovation', 'Optimization'].map((chip) => (
+                    {['Development', 'Problem Solving', 'Creativity', 'Learning'].map((chip) => (
                       <span 
                         key={chip}
                         className="px-4 py-1.5 rounded-full text-xs font-mono tracking-widest uppercase bg-primary-container/10 border border-primary-container/20 text-primary"
@@ -341,22 +338,63 @@ export default function App() {
 
               {/* Graphical developer showcase panel */}
               <div className="lg:col-span-5 flex items-stretch">
-                <div className="w-full glass-surface rounded-2xl border border-white/5 flex flex-col items-center justify-center p-8 space-y-6 relative overflow-hidden bg-gradient-to-br from-surface-container-low to-surface-container-lowest min-h-[350px]">
+                <div className="group w-full glass-surface rounded-2xl border border-white/5 flex flex-col p-8 relative overflow-hidden bg-gradient-to-br from-surface-container-low to-surface-container-lowest min-h-[350px] transition-all duration-500 hover:border-primary/30 hover:shadow-[0_0_30px_rgba(124,58,237,0.1)]">
                   {/* Subtle graphical background mesh */}
-                  <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px]" />
+                  <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px] group-hover:opacity-20 transition-opacity duration-500" />
                   
-                  {/* Main graphic icon */}
-                  <div className="p-6 rounded-full bg-primary/5 border border-primary/10 relative z-10 animate-bounce" style={{ animationDuration: '6s' }}>
-                    <span className="material-symbols-outlined text-[100px] text-primary/30 select-none">code_blocks</span>
+                  {/* Background icon (very subtle) */}
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] group-hover:opacity-[0.05] transition-opacity duration-500 pointer-events-none">
+                    <span className="material-symbols-outlined text-[200px] select-none">code_blocks</span>
                   </div>
 
-                  <div className="text-center space-y-2 relative z-10 max-w-xs">
-                    <p className="font-mono text-xs text-secondary tracking-widest uppercase">Console Diagnostics</p>
-                    <p className="text-xs text-on-surface-variant/70 leading-relaxed font-mono">
-                      Bundle Size: <span className="text-primary font-bold">Optimal</span> <br />
-                      Rendering Pipeline: <span className="text-primary font-bold">120 FPS</span> <br />
-                      UI Accessibility: <span className="text-primary font-bold">AA Compliant</span>
-                    </p>
+                  <div className="w-full relative z-10 flex flex-col h-full">
+                    <div className="flex items-center justify-center gap-3 mb-6">
+                      <span className="material-symbols-outlined text-secondary text-xl">terminal</span>
+                      <p className="font-mono text-xs text-secondary tracking-widest uppercase">Developer Diagnostics</p>
+                    </div>
+                    
+                    <div className="space-y-4 font-mono text-xs flex-grow flex flex-col justify-center w-full">
+                      <div className="flex flex-col xl:flex-row justify-between border-b border-white/5 pb-2 gap-1.5">
+                        <span className="text-secondary/70 text-[10px] tracking-widest uppercase">Role</span>
+                        <span className="text-primary font-bold xl:text-right">Computer Science Engineer</span>
+                      </div>
+                         
+                      <div className="flex flex-col xl:flex-row justify-between border-b border-white/5 pb-2 gap-1.5">
+                        <span className="text-secondary/70 text-[10px] tracking-widest uppercase">Primary Focus</span>
+                        <span className="text-white/90 font-medium xl:text-right">Frontend & Web Development</span>
+                      </div>
+
+                      <div className="flex flex-col xl:flex-row justify-between border-b border-white/5 pb-2 gap-1.5">
+                        <span className="text-secondary/70 text-[10px] tracking-widest uppercase shrink-0">Frontend</span>
+                        <span className="text-on-surface-variant/90 text-[11px] xl:text-right">React.js · JavaScript · HTML · CSS · Tailwind CSS</span>
+                      </div>
+
+                      <div className="flex flex-col xl:flex-row justify-between border-b border-white/5 pb-2 gap-1.5">
+                        <span className="text-secondary/70 text-[10px] tracking-widest uppercase shrink-0">Backend</span>
+                        <span className="text-on-surface-variant/90 text-[11px] xl:text-right">Node.js · Express.js</span>
+                      </div>
+
+                      <div className="flex flex-col xl:flex-row justify-between border-b border-white/5 pb-2 gap-1.5">
+                        <span className="text-secondary/70 text-[10px] tracking-widest uppercase shrink-0">Databases</span>
+                        <span className="text-on-surface-variant/90 text-[11px] xl:text-right">SQL · MongoDB</span>
+                      </div>
+
+                      <div className="flex flex-col xl:flex-row justify-between border-b border-white/5 pb-2 gap-1.5">
+                        <span className="text-secondary/70 text-[10px] tracking-widest uppercase shrink-0">Currently Exploring</span>
+                        <span className="text-on-surface-variant/90 text-[11px] xl:text-right">Full-Stack Development</span>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-2 gap-2">
+                        <span className="text-secondary/70 text-[10px] tracking-widest uppercase w-full sm:w-auto text-left">Status</span>
+                        <span className="text-emerald-400 font-bold flex items-center gap-2 text-xs w-full sm:w-auto justify-start sm:justify-end">
+                          <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                          </span>
+                          Open to Opportunities
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -366,13 +404,13 @@ export default function App() {
         </section>
 
         {/* SKILLS SECTION ("TECHNICAL ARSENAL") */}
-        <section id="skills" className="py-24 sm:py-32 px-6 bg-surface-container-lowest/30 relative">
+        <section id="skills" className="py-12 sm:py-16 px-6 bg-surface-container-lowest/30 relative">
           <div className="max-w-7xl mx-auto space-y-16">
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-xs font-mono text-secondary uppercase tracking-widest">Architectural Inventory</span>
-              <h2 className="font-display text-4xl sm:text-5xl text-white font-bold tracking-tight">Technical Arsenal</h2>
+              <h2 className="font-display text-4xl sm:text-5xl text-white font-bold tracking-tight">Technical Skills</h2>
               <p className="font-sans text-base text-on-surface-variant max-w-xl mx-auto leading-relaxed">
-                Mastery over the modern frontend ecosystem, supported by a solid engineering foundation in web technologies and state management.
+                A growing toolkit of programming languages and web technologies focused on building practical applications and solving real-world problems.
               </p>
             </div>
 
@@ -485,10 +523,9 @@ export default function App() {
         </section>
 
         {/* PROJECTS SECTION */}
-        <section id="projects" className="py-24 sm:py-32 px-6 relative">
+        <section id="projects" className="py-12 sm:py-16 px-6 relative">
           <div className="max-w-7xl mx-auto space-y-16">
             <div className="text-center max-w-3xl mx-auto space-y-4">
-              <span className="text-xs font-mono text-primary uppercase tracking-widest">Case Studies</span>
               <h2 className="font-display text-4xl sm:text-5xl text-white font-bold tracking-tight">Featured Work</h2>
               <p className="font-sans text-base text-on-surface-variant max-w-xl mx-auto leading-relaxed">
                 A showcase of production-ready layouts, advanced rendering optimizations, and complete full-stack systems.
@@ -587,7 +624,7 @@ export default function App() {
         </section>
 
         {/* EXPERIENCE TIMELINE SECTION */}
-        <section id="experience" className="py-24 sm:py-32 px-6 bg-surface-container-lowest/30 relative">
+        <section id="experience" className="py-12 sm:py-16 px-6 bg-surface-container-lowest/30 relative">
           <div className="max-w-7xl mx-auto space-y-16">
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-xs font-mono text-secondary uppercase tracking-widest">Chronicle of Operations</span>
@@ -661,7 +698,7 @@ export default function App() {
         </section>
 
         {/* CONTACT / FOOTER SECTION */}
-        <footer id="contact" className="relative z-10 w-full py-24 sm:py-32 px-6 border-t border-outline-variant/30 bg-[#15121b]/80 backdrop-blur-3xl">
+        <footer id="contact" className="relative z-10 w-full py-12 sm:py-16 px-6 border-t border-outline-variant/30 bg-[#15121b]/80 backdrop-blur-3xl">
           <div className="max-w-7xl mx-auto space-y-16">
             
             {/* Call to action card */}
