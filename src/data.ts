@@ -19,6 +19,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     category: 'React',
     iconName: 'dashboard',
+    githubUrl: 'https://github.com/Mansij19/HERBCARE_API_FINAL',
     imageUrl: herbcareImg
   },
   {
@@ -36,6 +37,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     category: 'React',
     iconName: 'group_work',
+    githubUrl: 'https://github.com/Mansij19/RAKSH_AI',
     imageUrl: rakshAIImg
   },
   {

@@ -137,13 +137,13 @@ ACHIEVEMENTS
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-tertiary to-secondary" />
 
         {/* Header toolbar */}
-        <div className="p-6 border-b border-white/5 flex justify-between items-center bg-surface-container-lowest/50">
+        <div className="p-4 sm:p-6 border-b border-white/5 flex flex-wrap justify-between items-center gap-3 bg-surface-container-lowest/50">
           <div className="flex gap-2">
             <span className="w-3 h-3 rounded-full bg-red-500/80" />
             <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
             <span className="w-3 h-3 rounded-full bg-green-500/80" />
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center flex-wrap gap-2 sm:gap-3">
             <button
               onClick={handlePrint}
               className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-white transition-colors cursor-pointer border border-white/5 flex items-center gap-2 text-xs font-mono uppercase tracking-wider"

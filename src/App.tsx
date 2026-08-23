@@ -144,7 +144,7 @@ export default function App() {
 
       {/* Top Navbar */}
       <nav id="main-nav" className="fixed top-0 w-full z-50 bg-[#15121b]/40 backdrop-blur-2xl border-b border-white/5 transition-all duration-300">
-        <div className="flex justify-between items-center max-w-7xl mx-auto px-6 py-4 md:py-5">
+        <div className="flex justify-between items-center w-full px-6 py-4 md:py-5">
           <a href="#hero" className="font-display text-2xl md:text-3xl text-primary font-bold tracking-tighter hover:scale-105 transition-transform duration-300">
             Mansi Jain
           </a>
@@ -245,9 +245,9 @@ export default function App() {
         {/* HERO SECTION */}
         <section 
           id="hero" 
-          className="relative min-h-screen flex items-center justify-center pt-24 px-6 overflow-hidden"
+          className="relative w-full min-h-screen flex items-center justify-center pt-24 px-6 sm:px-8 overflow-hidden"
         >
-          <div className="max-w-4xl mx-auto text-center space-y-8 flex flex-col items-center">
+          <div className="w-full max-w-4xl mx-auto text-center space-y-8 flex flex-col items-center">
             {/* Tag chip */}
             <motion.div 
               initial={{ opacity: 0, y: 15 }}
@@ -273,7 +273,7 @@ export default function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="h-24 sm:h-20 max-w-2xl mx-auto flex items-center justify-center"
+              className="min-h-24 sm:min-h-20 max-w-2xl mx-auto flex items-center justify-center"
             >
               <p className="font-sans text-lg sm:text-xl md:text-2xl text-on-surface-variant font-light leading-relaxed">
                 {typedText}
@@ -306,7 +306,7 @@ export default function App() {
 
         {/* ABOUT SECTION */}
         <section id="about" className="py-12 sm:py-16 px-6 relative">
-          <div className="max-w-7xl mx-auto">
+          <div className="w-full">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
               
               {/* Core description spotlight glass card */}
@@ -405,7 +405,7 @@ export default function App() {
 
         {/* SKILLS SECTION ("TECHNICAL ARSENAL") */}
         <section id="skills" className="py-12 sm:py-16 px-6 bg-surface-container-lowest/30 relative">
-          <div className="max-w-7xl mx-auto space-y-16">
+          <div className="w-full space-y-16">
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-xs font-mono text-secondary uppercase tracking-widest">Architectural Inventory</span>
               <h2 className="font-display text-4xl sm:text-5xl text-white font-bold tracking-tight">Technical Skills</h2>
@@ -415,7 +415,7 @@ export default function App() {
             </div>
 
             {/* Clickable Skill Category grid cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {SKILLS_DATA.map((category) => {
                 const isSelected = selectedSkillCategory === category.id;
                 return (
@@ -524,7 +524,7 @@ export default function App() {
 
         {/* PROJECTS SECTION */}
         <section id="projects" className="py-12 sm:py-16 px-6 relative">
-          <div className="max-w-7xl mx-auto space-y-16">
+          <div className="w-full space-y-16">
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <h2 className="font-display text-4xl sm:text-5xl text-white font-bold tracking-tight">Featured Work</h2>
               <p className="font-sans text-base text-on-surface-variant max-w-xl mx-auto leading-relaxed">
@@ -563,7 +563,7 @@ export default function App() {
                       </div>
 
                       <div className="space-y-2">
-                        <h3 className="font-display text-2xl sm:text-3.5xl text-white font-bold">
+                        <h3 className="font-display text-2xl sm:text-3xl text-white font-bold">
                           {project.title}
                         </h3>
                         <p className="text-xs font-mono text-secondary tracking-wider uppercase">
@@ -575,13 +575,24 @@ export default function App() {
                         {project.description}
                       </p>
 
-                      <div className="pt-2">
+                      <div className="pt-2 flex items-center gap-6 sm:gap-8">
                         <button
                           onClick={() => setSelectedProject(project)}
                           className="inline-flex items-center text-xs font-mono uppercase tracking-widest text-primary hover:text-secondary hover:translate-x-1.5 transition-all group cursor-pointer"
                         >
                           View Project <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                         </button>
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-all duration-300 group/link"
+                          >
+                            <Github className="w-4 h-4 transition-transform duration-300 group-hover/link:-translate-y-0.5" />
+                            GitHub <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/link:translate-x-1" />
+                          </a>
+                        )}
                       </div>
                     </div>
 
@@ -625,7 +636,7 @@ export default function App() {
 
         {/* EXPERIENCE TIMELINE SECTION */}
         <section id="experience" className="py-12 sm:py-16 px-6 bg-surface-container-lowest/30 relative">
-          <div className="max-w-7xl mx-auto space-y-16">
+          <div className="w-full space-y-16">
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-xs font-mono text-secondary uppercase tracking-widest">Chronicle of Operations</span>
               <h2 className="font-display text-4xl sm:text-5xl text-white font-bold tracking-tight">Professional Journey</h2>
@@ -699,14 +710,14 @@ export default function App() {
 
         {/* CONTACT / FOOTER SECTION */}
         <footer id="contact" className="relative z-10 w-full py-12 sm:py-16 px-6 border-t border-outline-variant/30 bg-[#15121b]/80 backdrop-blur-3xl">
-          <div className="max-w-7xl mx-auto space-y-16">
+          <div className="w-full space-y-16">
             
             {/* Call to action card */}
             <div className="text-center space-y-8 max-w-3xl mx-auto flex flex-col items-center">
               <span className="text-xs font-mono text-primary uppercase tracking-widest flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-primary animate-pulse" /> Secure Connection Portal
               </span>
-              <h2 className="font-display text-4xl sm:text-5xl md:text-6.5xl text-white font-bold tracking-tight leading-tight">
+              <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white font-bold tracking-tight leading-tight">
                 Let's build something extraordinary.
               </h2>
               <p className="font-sans text-base sm:text-lg text-on-surface-variant/90 max-w-2xl leading-relaxed">
