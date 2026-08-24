@@ -42,7 +42,7 @@ export default function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [initialContactInterest, setInitialContactInterest] = useState('Full-Time Engineering Role');
+  const [initialContactInterest, setInitialContactInterest] = useState('Job / Internship');
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [selectedSkillCategory, setSelectedSkillCategory] = useState<string | null>('frontend');
   
@@ -176,7 +176,7 @@ export default function App() {
           {/* Hire Me CTA Button */}
           <div className="hidden md:block">
             <MagneticButton 
-              onClick={() => handleOpenContactWithTopic('Full-Time Engineering Role')}
+              onClick={() => handleOpenContactWithTopic('Job / Internship')}
               className="bg-primary-container text-white py-2.5 px-6 rounded-full hover:bg-primary-container/90 border border-primary-container hover:shadow-[0_0_20px_rgba(124,58,237,0.3)] text-sm font-semibold transition-all"
             >
               Hire Me
@@ -228,7 +228,7 @@ export default function App() {
                   <button 
                     onClick={() => {
                       setIsMobileMenuOpen(false);
-                      handleOpenContactWithTopic('Full-Time Engineering Role');
+                      handleOpenContactWithTopic('Job / Internship');
                     }}
                     className="w-full bg-primary-container text-white py-3 rounded-full hover:bg-primary-container/90 text-sm font-semibold transition-colors"
                   >
@@ -601,15 +601,13 @@ export default function App() {
                       isEven ? 'order-1 lg:order-2 lg:border-l' : 'order-1 lg:border-r'
                     }`}>
                       {project.imageUrl ? (
-                        <>
-                          <img 
-                            src={project.imageUrl} 
-                            alt={project.title} 
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                        <div className="relative z-10 w-full h-full p-6 sm:p-8 flex items-center justify-center">
+                          <img
+                            src={project.imageUrl}
+                            alt={project.title}
+                            className="max-w-full max-h-full w-auto h-auto object-contain"
                           />
-                          {/* Subtle dark overlay for contrast */}
-                          <div className="absolute inset-0 bg-black/20" />
-                        </>
+                        </div>
                       ) : (
                         <>
                           <div className="absolute inset-0 bg-gradient-to-br from-surface-container-high/40 to-surface-container-lowest/40" />

@@ -12,7 +12,7 @@ interface ContactModalProps {
 export const ContactModal: React.FC<ContactModalProps> = ({
   isOpen,
   onClose,
-  initialProjectInterest = 'Full-Time Engineering Role',
+  initialProjectInterest = 'Job / Internship',
 }) => {
   const [form, setForm] = useState<ContactFormInput>({
     name: '',
@@ -23,34 +23,52 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState('');
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
+    setError('');
+    if (!form.name || !form.email || !form.message) {
+      setError('Please fill in all required fields.');
+      return;
+    }
+    if (!EMAIL_RE.test(form.email)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
 
     setIsSubmitting(true);
-
-    // Simulate luxury API communication
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      // Reset form
-      setForm({
-        name: '',
-        email: '',
-        projectType: 'Full-Time Engineering Role',
-        message: '',
+    try {
+      const res = await fetch('http://localhost:5000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          subject: form.projectType,
+          message: form.message,
+        }),
       });
-    }, 1800);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+      setIsSuccess(true);
+      setForm({ name: '', email: '', projectType: initialProjectInterest, message: '' });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to send message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const projectTypes = [
-    'Full-Time Engineering Role',
-    'Contract / Freelance Project',
-    'Consulting & Architecture',
-    'Technical Collaboration',
+    'Job / Internship',
+    'Project / Freelance',
+    'Collaboration',
+    'General Inquiry',
   ];
 
   return (
@@ -91,24 +109,26 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <Sparkles className="w-3 h-3" /> Connect &amp; Collaborate
                 </span>
                 <h3 className="font-display text-3xl font-bold text-white">
-                  Let's Create Together
+                  Let&apos;s Build Something Great
                 </h3>
                 <p className="text-sm text-on-surface-variant">
-                  Have a mission-critical role, an extraordinary project, or a technical inquiry? Send a direct dispatch.
+                  Have a project, opportunity, or idea in mind? I&apos;d love to hear about it.
                 </p>
               </div>
 
               {/* Name field */}
               <div className="space-y-2">
-                <label className="block text-xs font-mono uppercase tracking-wider text-on-surface-variant">
-                  Your Full Name
+                <label htmlFor="contact-name" className="block text-xs font-mono uppercase tracking-wider text-on-surface-variant">
+                  Full Name <span className="text-primary">*</span>
                 </label>
                 <div className="relative">
                   <User className="absolute left-3 top-3.5 w-4 h-4 text-outline" />
                   <input
+                    id="contact-name"
                     required
+                    aria-required="true"
                     type="text"
-                    placeholder="E.g., Dr. Emily Carter"
+                    placeholder="Your name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     className="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
@@ -118,15 +138,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
               {/* Email field */}
               <div className="space-y-2">
-                <label className="block text-xs font-mono uppercase tracking-wider text-on-surface-variant">
-                  Email Address
+                <label htmlFor="contact-email" className="block text-xs font-mono uppercase tracking-wider text-on-surface-variant">
+                  Email Address <span className="text-primary">*</span>
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-3.5 w-4 h-4 text-outline" />
                   <input
+                    id="contact-email"
                     required
+                    aria-required="true"
                     type="email"
-                    placeholder="E.g., emily@company.com"
+                    placeholder="your@email.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
@@ -137,7 +159,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               {/* Engagement Type */}
               <div className="space-y-2">
                 <label className="block text-xs font-mono uppercase tracking-wider text-on-surface-variant">
-                  Nature of Engagement
+                  What Can I Help You With?
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {projectTypes.map((type) => (
@@ -159,21 +181,29 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
               {/* Message field */}
               <div className="space-y-2">
-                <label className="block text-xs font-mono uppercase tracking-wider text-on-surface-variant">
-                  Detailed Message
+                <label htmlFor="contact-message" className="block text-xs font-mono uppercase tracking-wider text-on-surface-variant">
+                  Message <span className="text-primary">*</span>
                 </label>
                 <div className="relative">
                   <MessageSquare className="absolute left-3 top-3.5 w-4 h-4 text-outline" />
                   <textarea
+                    id="contact-message"
                     required
+                    aria-required="true"
                     rows={4}
-                    placeholder="Describe your goals, timelines, or specifications..."
+                    placeholder="Tell me about your project, opportunity, or idea..."
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none"
                   />
                 </div>
               </div>
+
+              {error && (
+                <p className="text-xs text-red-400 text-center" role="alert">
+                  {error}
+                </p>
+              )}
 
               {/* Submit Button */}
               <button
@@ -185,10 +215,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <div className="w-5 h-5 border-2 border-background border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
-                    Transmit Dispatch <Send className="w-4 h-4" />
+                    Send Message <Send className="w-4 h-4" />
                   </>
                 )}
               </button>
+              <p className="text-center text-xs text-on-surface-variant/70">
+                Your information is only used to respond to your inquiry.
+              </p>
             </form>
           ) : (
             <motion.div
@@ -201,10 +234,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               </div>
               <div className="space-y-2 max-w-sm">
                 <h3 className="font-display text-2xl font-bold text-white">
-                  Dispatch Successfully Transmitted!
+                  Message Sent Successfully!
                 </h3>
                 <p className="text-sm text-on-surface-variant leading-relaxed">
-                  Thank you for reaching out. Your message has bypassed traditional routing and sits secure in Mansi's primary dashboard. Expect a precise reply within 12 hours.
+                  Thank you for reaching out. Your message has been delivered, and I&apos;ll get back to you as soon as possible — usually within 24 hours.
                 </p>
               </div>
               <button
